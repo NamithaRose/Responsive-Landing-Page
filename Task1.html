@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Namitha Rose — Web Developer Intern</title>
+  <meta name="description" content="Namitha Rose — Web Developer | MCA Student at St. Joseph's University, Bangalore. Portfolio showcasing projects, skills and contact." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------------------------
+       Base / Reset
+       --------------------------- */
+    :root{
+      --bg-1:#070511;
+      --bg-2:#0b0b1a;
+      --card:#0f1120;
+      --muted:rgba(255,255,255,0.65);
+      --glass: rgba(255,255,255,0.04);
+      --accent1: 88, 67, 255; /* purple */
+      --accent2: 0, 199, 255; /* cyan */
+      --nav-h:72px;
+      --nav-h-scrolled:60px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,var(--bg-1),var(--bg-2));color:#eaf0ff;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    /* ---------------------------
+       NAVBAR
+       --------------------------- */
+    .nav-wrap{position:fixed;inset:0 0 auto 0;z-index:1200;display:flex;justify-content:center;pointer-events:none}
+    nav{
+      pointer-events:auto;
+      width:clamp(320px,94%,1200px);
+      height:var(--nav-h);
+      margin:18px 16px 0;
+      border-radius:14px;
+      display:flex;align-items:center;padding:0 18px;
+      transition:all .28s cubic-bezier(.2,.9,.2,1);
+      backdrop-filter: blur(8px) saturate(120%);
+      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      background: linear-gradient(90deg, rgba(var(--accent1),0.08), rgba(var(--accent2),0.04));
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    nav.scrolled{
+      height:var(--nav-h-scrolled);
+      margin-top:8px;
+      background: linear-gradient(90deg, rgba(var(--accent1),0.16), rgba(var(--accent2),0.12));
+      box-shadow: 0 14px 40px rgba(2,6,23,0.8);
+      transform: translateY(-2px);
+    }
+
+    .nav-inner{position:relative;display:flex;align-items:center;width:100%;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:210px}
+    .brand .logo{
+      width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg, rgb(var(--accent1)), rgb(var(--accent2)));
+      display:grid;place-items:center;font-weight:800;color:white;font-size:16px;box-shadow:0 8px 18px rgba(2,6,23,0.6)
+    }
+    .brand .title{line-height:1}
+    .brand .title .name{font-weight:700;font-size:16px}
+    .brand .title .role{font-size:12px;color:var(--muted);margin-top:2px}
+
+    /* menu */
+    .menu{display:flex;margin-left:auto;align-items:center;gap:8px}
+    .menu ul{list-style:none;display:flex;gap:8px;padding:0;margin:0}
+    .nav-link{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:600;position:relative;transition:all .22s;
+    }
+    .nav-link:hover{color:#fff;transform:translateY(-3px)}
+    .nav-link .label{background:linear-gradient(90deg, rgba(var(--accent1),1), rgba(var(--accent2),1));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .nav-link::after{
+      content:"";position:absolute;left:12px;right:12px;bottom:8px;height:3px;border-radius:6px;background:transparent;transition:all .22s;
+    }
+    .nav-link:hover::after{background:linear-gradient(90deg, rgba(var(--accent1),1), rgba(var(--accent2),1));transform:translateY(4px)}
+
+    /* active indicator that we move with JS */
+    .indicator{position:absolute;bottom:8px;height:4px;border-radius:8px;transition:transform .28s,width .28s,opacity .2s;box-shadow:0 8px 22px rgba(2,6,23,0.6);background:linear-gradient(90deg, rgba(var(--accent1),1), rgba(var(--accent2),1));pointer-events:none;opacity:0}
+    nav.scrolled .indicator{opacity:1}
+
+    /* icons + search */
+    .nav-controls{display:flex;gap:12px;align-items:center;margin-left:12px}
+    .icon-btn{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.03);cursor:pointer;transition:transform .2s,background .2s}
+    .icon-btn:hover{transform:translateY(-3px);background:linear-gradient(90deg, rgba(var(--accent1),0.14), rgba(var(--accent2),0.08))}
+
+    /* hamburger */
+    .hamburger{display:none;background:transparent;border:0;color:var(--muted);font-size:20px;padding:8px;border-radius:8px}
+    @media (max-width:900px){
+      .menu ul{display:none}
+      .hamburger{display:inline-flex;margin-left:8px}
+      .nav-controls{display:none}
+    }
+
+    /* ---------------------------
+       HERO
+       --------------------------- */
+    main{padding-top:120px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:48px;align-items:center;padding:72px 18px;max-width:1200px;margin:0 auto}
+    .hero-left .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(var(--accent1),0.14), rgba(var(--accent2),0.08));color:#eaf0ff;font-weight:600;font-size:13px;letter-spacing:0.4px}
+    .hero-left h1{font-size:44px;margin:18px 0 12px;line-height:1.02}
+    .hero-left p{color:var(--muted);max-width:60ch;font-size:15px}
+    .cta-row{margin-top:22px;display:flex;gap:12px;align-items:center}
+    .btn-primary{
+      padding:12px 18px;border-radius:12px;background:linear-gradient(90deg, rgba(var(--accent1),1), rgba(var(--accent2),1));color:#08122a;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 28px rgba(88,67,255,0.12);transition:transform .18s;
+    }
+    .btn-primary:hover{transform:translateY(-4px)}
+    .btn-ghost{padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);cursor:pointer}
+
+    /* hero card */
+    .hero-right{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);backdrop-filter:blur(6px)}
+    .profile{
+      display:flex;gap:16px;align-items:center;
+    }
+    .avatar{
+      width:92px;height:92px;border-radius:14px;background:linear-gradient(135deg, rgba(var(--accent1),0.9), rgba(var(--accent2),0.9));display:grid;place-items:center;font-weight:800;color:white;font-size:28px;box-shadow:0 12px 30px rgba(2,6,23,0.5)
+    }
+    .profile .meta{display:flex;flex-direction:column;gap:6px}
+    .meta .name{font-weight:700}
+    .meta .small{color:var(--muted);font-size:13px}
+
+    .socials{display:flex;gap:8px;margin-top:12px}
+    .chip{display:inline-flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-weight:600;color:var(--muted);font-size:13px}
+
+    /* ---------------------------
+       SECTIONS
+       --------------------------- */
+    .container{max-width:1200px;margin:0 auto;padding:48px 18px}
+    h2.section-title{font-size:22px;margin-bottom:18px}
+    .about-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start}
+    .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(2,6,23,0.5)}
+    .skills-list{display:flex;flex-direction:column;gap:12px}
+    .skill{
+      display:flex;flex-direction:column;gap:6px;
+    }
+    .skill .label{display:flex;justify-content:space-between;font-weight:600;color:var(--muted)}
+    .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg, rgba(var(--accent1),1), rgba(var(--accent2),1));border-radius:999px;transition:width .9s cubic-bezier(.2,.9,.2,1)}
+
+    /* ---------------------------
+       PROJECTS GRID
+       --------------------------- */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .project-card{overflow:hidden;position:relative;border-radius:12px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);transition:transform .28s,box-shadow .28s}
+    .project-card:hover{transform:translateY(-8px);box-shadow:0 14px 40px rgba(2,6,23,0.6)}
+    .project-card .title{font-weight:700;margin-bottom:8px}
+    .project-card .desc{color:var(--muted);font-size:14px;margin-bottom:12px}
+    .project-meta{display:flex;gap:8px;flex-wrap:wrap}
+    .project-badge{font-size:12px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+    /* CTA / Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 400px;gap:28px;align-items:start}
+    form .field{display:flex;flex-direction:column;margin-bottom:12px}
+    input,textarea{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:10px;color:#eaf0ff}
+    textarea{min-height:140px;resize:vertical}
+
+    /* footer */
+    footer{padding:28px 18px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* responsiveness */
+    @media (max-width:1100px){
+      .hero{grid-template-columns:1fr 360px}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:760px){
+      .hero{grid-template-columns:1fr;gap:18px;padding:40px 16px}
+      .hero-right{order:2}
+      .about-grid{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      nav{margin:12px 12px 0}
+    }
+
+    /* small flourish: reveal animation */
+    [data-reveal]{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.2,1)}
+    [data-reveal].is-visible{opacity:1;transform:none}
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <nav id="siteNav" aria-label="Primary navigation">
+      <div class="nav-inner">
+        <div class="brand" role="img" aria-label="Namitha Rose logo">
+          <div class="logo" aria-hidden="true">NR</div>
+          <div class="title">
+            <div class="name">Namitha Rose</div>
+            <div class="role">Web Developer Intern• MCA Student, St. Joseph's University, Bangalore</div>
+          </div>
+        </div>
+
+        <div class="menu" id="menu">
+          <ul>
+            <li><a class="nav-link" href="#home" data-target="home"><span class="label">Home</span></a></li>
+            <li><a class="nav-link" href="#about" data-target="about"><span class="label">About</span></a></li>
+            <li><a class="nav-link" href="#skills" data-target="skills"><span class="label">Skills</span></a></li>
+            <li><a class="nav-link" href="#projects" data-target="projects"><span class="label">Projects</span></a></li>
+            <li><a class="nav-link" href="#contact" data-target="contact"><span class="label">Contact</span></a></li>
+          </ul>
+        </div>
+
+        <div class="nav-controls" aria-hidden="true">
+          
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="menu">☰</button>
+
+        <div id="indicator" class="indicator" style="width:0;transform:translateX(0)"></div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MAIN -->
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero container" aria-labelledby="home-heading">
+      <div class="hero-left" data-reveal>
+        <span class="eyebrow">Hi — I build web experiences</span>
+        <h1 id="home-heading">Namitha Rose<br><span style="font-weight:600;color:rgba(255,255,255,0.9)">Web Developer Intern</span></h1>
+        <p>I am an MCA student at St. Joseph's University, Bangalore. I build responsive, accessible and performant web applications using modern HTML, CSS and JavaScript. I also have experience in C, DSA, MySQL and Testing.</p>
+
+        <div class="cta-row">
+          <a class="btn-ghost" href="#projects">View Projects</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <div class="chip">MCA Student</div>
+          <div class="chip">Web Developer</div>
+          <div class="chip">Open to internships</div>
+        </div>
+      </div>
+
+      <aside class="hero-right card" data-reveal>
+        <div class="profile">
+          <div class="avatar">NR</div>
+          <div class="meta">
+            <div class="name">Namitha Rose</div>
+            <div class="small">Web Developer • MCA Student</div>
+            <div class="small">St. Joseph's University, Bangalore</div>
+            <div class="socials" style="margin-top:8px">
+              <a class="chip" href="http://www.linkedin.com/in/namitha-rose-pulikkotti" title="LinkedIn">LinkedIn</a>
+              <a class="chip" href="https://github.com/NamithaRose" title="GitHub">GitHub</a>
+              <a class="chip" href="https://drive.google.com/file/d/1D4LlfXWG3Gf64mhTyt3vPceM4u4Ds72E/view?usp=sharing" title="Resume">Resume</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <div class="card" style="flex:1;min-width:140px;padding:12px;text-align:center">
+            <div style="font-weight:700">4</div>
+            <div style="font-size:12px;color:var(--muted)">Projects</div>
+          </div>
+          <div class="card" style="flex:1;min-width:140px;padding:12px;text-align:center">
+            <div style="font-weight:700">1</div>
+            <div style="font-size:12px;color:var(--muted)">Internships</div>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container" aria-labelledby="about-heading">
+      <h2 class="section-title" id="about-heading">About Me</h2>
+      <div class="about-grid">
+        <div class="card" data-reveal>
+          <p>Hello! I'm Namitha — a web developer Intern and MCA student passionate about crafting responsive, accessible web experiences. I enjoy solving problems using a mix of front-end technologies (HTML, CSS, JavaScript) and computer science fundamentals (DSA, C). My projects include web apps, data-driven tools and UI experiments.</p>
+
+          <ul style="margin-top:16px;color:var(--muted);list-style:disc;padding-left:18px">
+            <li>Strong fundamentals in data structures & algorithms</li>
+            <li>Database experience with MySQL</li>
+            <li>Experience in testing and ensuring reliable applications</li>
+          </ul>
+        </div>
+
+        <aside class="card" data-reveal>
+          <h3 style="margin:0 0 10px">Quick Facts</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div><strong>Location:</strong> Bangalore, India</div>
+            <div><strong>Education:</strong> MCA, St. Joseph's University</div>
+            <div><strong>Role:</strong> Web Developer Intern</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="container" aria-labelledby="skills-heading">
+      <h2 class="section-title" id="skills-heading">Skills</h2>
+      <div class="card" data-reveal>
+        <div class="skills-list">
+          <!-- Skills: HTML, CSS, JavaScript, C, DSA, MySQL, Testing -->
+          <div class="skill">
+            <div class="label"><span>HTML</span><span>90%</span></div>
+            <div class="bar"><i data-width="90%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>CSS</span><span>80%</span></div>
+            <div class="bar"><i data-width="80%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>JavaScript</span><span>75%</span></div>
+            <div class="bar"><i data-width="75%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>C</span><span>80%</span></div>
+            <div class="bar"><i data-width="80%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>DSA</span><span>80%</span></div>
+            <div class="bar"><i data-width="80%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>MySQL</span><span>75%</span></div>
+            <div class="bar"><i data-width="75%"></i></div>
+          </div>
+
+          <div class="skill">
+            <div class="label"><span>Testing</span><span>80%</span></div>
+            <div class="bar"><i data-width="80%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+<section id="projects" class="container" aria-labelledby="projects-heading">
+  <h2 class="section-title" id="projects-heading">Selected Projects</h2>
+
+  <div class="projects-grid">
+    <!-- Project 1 -->
+    <article class="project-card" data-reveal>
+      <div style="height:160px;background:linear-gradient(135deg, rgba(var(--accent1),0.14), rgba(var(--accent2),0.06));border-radius:10px;display:grid;place-items:center;margin-bottom:12px">
+        <div style="font-weight:700">Automatic Attendance Marking System</div>
+      </div>
+      <div class="title">Automatic Attendance Marking System</div>
+      <div class="desc">Developed an Automatic Attendance Marking System that uses facial recognition to streamline student attendance tracking using Python, OpenCV, and Face Recognition library.</div>
+      <div class="project-meta" style="margin-top:12px">
+        <span class="project-badge">Python</span>
+        <span class="project-badge">OpenCV</span>
+        <span class="project-badge">Face Recognition</span>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project-card" data-reveal>
+      <div style="height:160px;background:linear-gradient(135deg, rgba(var(--accent1),0.12), rgba(var(--accent2),0.06));border-radius:10px;display:grid;place-items:center;margin-bottom:12px">
+        <div style="font-weight:700">Hospital Management System</div>
+      </div>
+      <div class="title">Hospital Management System</div>
+      <div class="desc">Developed a dynamic Hospital Management System using HTML, CSS, JavaScript, and MySQL to allow patients to explore hospital facilities, book appointments, and receive medication reminders.</div>
+      <div class="project-meta" style="margin-top:12px">
+        <span class="project-badge">HTML</span>
+        <span class="project-badge">CSS</span>
+        <span class="project-badge">JavaScript</span>
+        <span class="project-badge">MySQL</span>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project-card" data-reveal>
+      <div style="height:160px;background:linear-gradient(135deg, rgba(var(--accent1),0.12), rgba(var(--accent2),0.06));border-radius:10px;display:grid;place-items:center;margin-bottom:12px">
+        <div style="font-weight:700">Academics (Internship)</div>
+      </div>
+      <div class="title">Academics</div>
+      <div class="desc">Worked on a project titled Academics as a software tester during internship, handling student registration and management of academic details.</div>
+      <div class="project-meta" style="margin-top:12px">
+        <span class="project-badge">Software Testing</span>
+        <span class="project-badge">Internship</span>
+      </div>
+    </article>
+
+    <!-- Project 4 -->
+    <article class="project-card" data-reveal>
+      <div style="height:160px;background:linear-gradient(135deg, rgba(var(--accent1),0.12), rgba(var(--accent2),0.06));border-radius:10px;display:grid;place-items:center;margin-bottom:12px">
+        <div style="font-weight:700">Smart Chair IoT Project</div>
+      </div>
+      <div class="title">Smart Chair IoT Project</div>
+      <div class="desc">
+        Key Features:<br>
+        • Smart posture detection with correction alerts<br>
+        • Continuous heart rate monitoring in real time<br>
+        • Immediate notifications via buzzer and on-screen display<br>
+        • Built-in medication reminder and emergency SOS feature
+      </div>
+      <div class="project-meta" style="margin-top:12px">
+        <span class="project-badge">IoT</span>
+        <span class="project-badge">Hardware/Software</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+    <!-- CONTACT -->
+    <section id="contact" class="container" aria-labelledby="contact-heading">
+      <h2 class="section-title" id="contact-heading">Contact Me</h2>
+
+      <div class="contact-grid">
+        <div class="card" data-reveal>
+          <p style="color:var(--muted)">Interested in working together or have a question? Send a message and I will get back to you.</p>
+
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <div class="chip">Email: <strong style="margin-left:6px;color:#fff">namitharosepulikkottil@gmail.com</strong></div>
+            <div class="chip">Phone: <strong style="margin-left:6px;color:#fff">+91-7736504176</strong></div>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted)">
+            <strong>Or reach out on:</strong>
+            <div style="display:flex;gap:10px;margin-top:8px">
+              <a class="chip" href="http://www.linkedin.com/in/namitha-rose-pulikkotti"">LinkedIn</a>
+              <a class="chip" href=""https://github.com/NamithaRose" title="GitHub"">GitHub</a>
+              
+            </div>
+          </div>
+        </div>
+
+        <form class="card" data-reveal onsubmit="event.preventDefault(); alert('Demo form — replace with your form handler or mailto.');">
+          <div class="field">
+            <label class="small" style="color:var(--muted);font-weight:600;margin-bottom:6px">Your Name</label>
+            <input type="text" placeholder="Your full name" required />
+          </div>
+
+          <div class="field">
+            <label class="small" style="color:var(--muted);font-weight:600;margin-bottom:6px">Email</label>
+            <input type="email" placeholder="your@email.com" required />
+          </div>
+
+          <div class="field">
+            <label class="small" style="color:var(--muted);font-weight:600;margin-bottom:6px">Message</label>
+            <textarea placeholder="Write a brief message..."></textarea>
+          </div>
+
+          <div style="display:flex;gap:8px;justify-content:flex-end">
+            <button type="submit" class="btn-primary">Send Message</button>
+            <button type="reset" class="btn-ghost">Reset</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="max-width:960px;margin:0 auto;padding:16px;color:var(--muted)">© <strong>Namitha Rose</strong> — Web Developer • MCA Student at St. Joseph's University, Bangalore</div>
+    </footer>
+  </main>
+
+  <!-- ---------------------------
+       JavaScript: interactions
+       --------------------------- -->
+  <script>
+    // Smooth scroll
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    // Elements
+    const nav = document.getElementById('siteNav');
+    const links = Array.from(document.querySelectorAll('.nav-link'));
+    const indicator = document.getElementById('indicator');
+    const hamburger = document.getElementById('hamburger');
+    const menuUL = document.querySelector('.menu ul');
+
+    // Hamburger toggle (mobile)
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', String(!open));
+      if (!open) {
+        menuUL.style.display = 'flex';
+        menuUL.style.flexDirection = 'column';
+        menuUL.style.background = 'rgba(7,7,18,0.96)';
+        menuUL.style.position = 'absolute';
+        menuUL.style.right = '18px';
+        menuUL.style.top = '72px';
+        menuUL.style.padding = '12px';
+        menuUL.style.borderRadius = '10px';
+      } else {
+        menuUL.style.display = '';
+        menuUL.style.position = '';
+      }
+    });
+
+    // Scroll change of navbar
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+      updateIndicatorToActive();
+    }, {passive:true});
+
+    // Indicator position helper
+    function moveIndicatorTo(el){
+      if(!el) return;
+      const rect = el.getBoundingClientRect();
+      const navRect = nav.getBoundingClientRect();
+      const width = Math.max(40, rect.width - 12);
+      const left = rect.left - navRect.left + (rect.width - width)/2;
+      indicator.style.width = width + 'px';
+      indicator.style.transform = `translateX(${left}px)`;
+      // show only on wide screens
+      if(window.innerWidth < 900) indicator.style.opacity = 0;
+      else indicator.style.opacity = 1;
+    }
+
+    links.forEach(link=>{
+      link.addEventListener('mouseenter', e => moveIndicatorTo(e.currentTarget));
+      link.addEventListener('focus', e => moveIndicatorTo(e.currentTarget));
+      link.addEventListener('mouseleave', () => updateIndicatorToActive());
+      link.addEventListener('blur', () => updateIndicatorToActive());
+    });
+
+    // IntersectionObserver to highlight active section
+    const sections = Array.from(document.querySelectorAll('main section'));
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        const navLink = links.find(l => l.dataset.target === id);
+        if(entry.isIntersecting){
+          links.forEach(l => l.classList.remove('active'));
+          if(navLink) navLink.classList.add('active');
+          updateIndicatorToActive();
+        }
+      });
+    }, {threshold: 0.55});
+
+    sections.forEach(s => obs.observe(s));
+
+    function updateIndicatorToActive(){
+      const active = document.querySelector('.nav-link.active');
+      if(active) moveIndicatorTo(active);
+      else indicator.style.width = '0';
+    }
+
+    // Skill bar animation on reveal
+    function animateSkillBars(){
+      document.querySelectorAll('.bar > i').forEach(el=>{
+        const w = el.getAttribute('data-width') || '0%';
+        setTimeout(()=> el.style.width = w, 180);
+      });
+    }
+
+    // Simple reveal on scroll (for elements with data-reveal)
+    const revealElems = Array.from(document.querySelectorAll('[data-reveal]'));
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          // if the element contains skill bars, animate them
+          if(entry.target.querySelector('.bar')) animateSkillBars();
+        }
+      });
+    }, {threshold: 0.12});
+    revealElems.forEach(e => revealObserver.observe(e));
+
+    // Initial set
+    window.addEventListener('load', () => {
+      updateIndicatorToActive();
+      // slight delay to reveal hero
+      setTimeout(()=> document.querySelectorAll('[data-reveal]').forEach(el=> el.classList.add('is-visible')), 120);
+    });
+
+    // Accessibility: allow left/right arrow navigation between nav links
+    document.addEventListener('keydown', (e) => {
+      const focused = document.activeElement;
+      const idx = links.indexOf(focused);
+      if(e.key === 'ArrowRight' && idx >= 0){ e.preventDefault(); const nx = links[idx+1] || links[0]; nx.focus(); }
+      if(e.key === 'ArrowLeft' && idx >= 0){ e.preventDefault(); const px = links[idx-1] || links[links.length-1]; px.focus(); }
+    });
+  </script>
+</body>
+</html>
